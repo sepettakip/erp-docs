@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <link rel="shortcut icon" href="../img/favicon.ico" />
+    <title>Stok Entegrasyonu - Sepettakip ERP ve Stok Entegrasyonu</title>
+    <link rel="stylesheet" href="../css/theme.css" />
+    <link rel="stylesheet" href="../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Stok Entegrasyonu";
+        var mkdocs_page_input_path = "remote_stock.md";
+        var mkdocs_page_url = null;
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/python.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/go.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/javascript.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/json.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/curl.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href=".." class="icon icon-home"> Sepettakip ERP ve Stok Entegrasyonu
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="..">Giriş</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../erp/">ERP Entegrasyonu</a>
+                </li>
+              </ul>
+              <ul class="current">
+                <li class="toctree-l1 current"><a class="reference internal current" href="#">Stok Entegrasyonu</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#genel-entegrasyon-yaps">Genel Entegrasyon Yapısı</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#guvenlik-ve-yetkilendirme-headers">Güvenlik ve Yetkilendirme (Headers)</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#entegrasyon-sureci">Entegrasyon Süreci</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#urun-kart-send-product">Ürün Kartı (Send Product)</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#sats-bildirimi-send-order">Satış Bildirimi (Send Order)</a>
+        <ul>
+    <li class="toctree-l4"><a class="reference internal" href="#satslarn-gonderilme-zaman">Satışların Gönderilme Zamanı</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#yant-kurallar">Yanıt Kuralları</a>
+    </li>
+        </ul>
+    </li>
+    </ul>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../contact/">İletişim ve Destek</a>
+                </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="..">Sepettakip ERP ve Stok Entegrasyonu</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href=".." class="icon icon-home" aria-label="Docs"></a></li>
+      <li class="breadcrumb-item active">Stok Entegrasyonu</li>
+    <li class="wy-breadcrumbs-aside">
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="stok-entegrasyonu-remote-stock">Stok Entegrasyonu (Remote Stock)</h1>
+<p>Sepettakip, şubelerde gerçekleşen satışların stok ve maliyet yazılımlarına anlık olarak aktarılması için bir entegrasyon altyapısı sunar. Bu sayede stok firması, satılan ürünleri reçetelerine göre stoktan düşebilir ve satış raporlarını oluşturabilir.</p>
+<h2 id="genel-entegrasyon-yaps">Genel Entegrasyon Yapısı</h2>
+<p>Entegrasyon RESTful API mimarisine dayanır ve veri alışverişi JSON formatında gerçekleşir. İletişim güvenliği için tüm isteklerin HTTPS protokolü üzerinden yapılması zorunludur.</p>
+<p>Veri akışı tek yönlüdür; Sepettakip, stok firmasının dışarıya açtığı servislere istek gönderir. Stok firması tarafından hazırlanması gereken servisler:</p>
+<ul>
+<li><strong>Ürün Kartı (Send Product)</strong>: Şubenin Sepettakip&rsquo;teki ürünlerinin stok firmasına aktarılmasını sağlar. Stok firması bu ürünleri kendi sistemindeki stok kartları / reçeteler ile eşleştirir.</li>
+<li><strong>Satış Bildirimi (Send Order)</strong>: Şubede tamamlanan her satışın, satır ve ödeme detaylarıyla birlikte stok firmasına iletilmesini sağlar.</li>
+</ul>
+<h2 id="guvenlik-ve-yetkilendirme-headers">Güvenlik ve Yetkilendirme (Headers)</h2>
+<p>Yön: <strong>Sepettakip -&gt; Stok Firması İstekleri</strong></p>
+<p>Sepettakip tarafından stok firmasına gönderilen bütün HTTP isteklerinde aşağıdaki header bilgileri yer alır:</p>
+<pre><code class="language-json">{
+  &quot;Content-Type&quot;: &quot;application/json&quot;,
+  &quot;Accept&quot;: &quot;application/json&quot;,
+  &quot;X-Api-Key&quot;: &quot;&lt;SUBE_API_KEY&gt;&quot;
+}
+</code></pre>
+<p><code>SUBE_API_KEY</code>, stok firması tarafından <strong>her şube için ayrı</strong> üretilir ve şube tanımlanırken Sepettakip ekibine iletilir. Stok firması, isteğin hangi şubeye ait olduğunu bu anahtar üzerinden tespit eder.</p>
+<p><strong>Not</strong>: Aynı anahtar hem ürün kartı hem satış bildirimi servislerinde kullanılır; anahtarın her iki servis için de yetkili olduğundan emin olunuz.</p>
+<h2 id="entegrasyon-sureci">Entegrasyon Süreci</h2>
+<p>Stok Firması, API isteklerinin karşılanacağı Base URL bilgisini Sepettakip ekibine iletmelidir. Test ve Canlı (Production) ortamları için ayrıştırılmış URL yapıları kullanılması önerilir.</p>
+<p><strong>Örnek Base URL Yapısı</strong>:</p>
+<ul>
+<li><strong>Test Ortamı</strong>: <code>https://api-test.stockcompany.com/v1</code></li>
+<li><strong>Production Ortamı</strong>: <code>https://api.stockcompany.com/v1</code></li>
+</ul>
+<p>Varsayılan endpoint&rsquo;ler aşağıda belirtilmiştir. Stok firması farklı yol (path) isimleri talep edebilir; bu tanımlar Sepettakip ekibi tarafından entegrasyon ayarlarına girilir.</p>
+<p><strong>Şube Tanımlama Adımları</strong>:</p>
+<ol>
+<li>Stok firması, şube için bir API anahtarı üretir ve Sepettakip ekibine iletir.</li>
+<li>Sepettakip ekibi şubeyi stok firmasına bağlar ve şubenin mevcut tüm ürünlerini <strong>Ürün Kartı</strong> servisi ile gönderir.</li>
+<li>Stok firması, gelen ürünleri kendi stok kartları / reçeteleri ile eşleştirir ve Sepettakip ekibine bilgi verir.</li>
+<li>Sepettakip ekibi şube için satış aktarımını açar. Bu andan itibaren tamamlanan her satış <strong>Satış Bildirimi</strong> servisi ile iletilir.</li>
+</ol>
+<h3 id="urun-kart-send-product">Ürün Kartı (Send Product)</h3>
+<p><strong>Endpoint</strong>: <code>/products</code><br />
+<strong>Method</strong>: <code>POST</code><br />
+<strong>Request Body</strong>:</p>
+<pre><code class="language-json">{
+  &quot;event&quot;: &quot;product&quot;,
+  &quot;product&quot;: {
+    &quot;code&quot;: &quot;b6f1e0c2-7a4d-4c1e-9f3a-2d5e8c7b1a90&quot;,
+    &quot;name&quot;: &quot;Adana Dürüm&quot;,
+    &quot;unit&quot;: &quot;adet&quot;,
+    &quot;category&quot;: &quot;Dürümler&quot;,
+    &quot;barcode&quot;: null,
+    &quot;price&quot;: 285.0,
+    &quot;is_active&quot;: true
+  }
+}
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Alan</th>
+<th>Tip</th>
+<th>Açıklama</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>product.code</code></td>
+<td>String</td>
+<td>Ürünün Sepettakip tarafındaki benzersiz kodu. Satış satırlarında <code>product_code</code> olarak kullanılır.</td>
+</tr>
+<tr>
+<td><code>product.name</code></td>
+<td>String</td>
+<td>Ürün adı.</td>
+</tr>
+<tr>
+<td><code>product.unit</code></td>
+<td>String</td>
+<td>Ürün birimi: <code>adet</code>, <code>koli</code>, <code>ml</code>, <code>lt</code>, <code>gr</code>, <code>kg</code>, <code>ton</code></td>
+</tr>
+<tr>
+<td><code>product.category</code></td>
+<td>String</td>
+<td>Ürünün bağlı olduğu menü başlığı.</td>
+</tr>
+<tr>
+<td><code>product.barcode</code></td>
+<td>String</td>
+<td>Ürün barkodu. <code>null</code> olabilir.</td>
+</tr>
+<tr>
+<td><code>product.price</code></td>
+<td>Float</td>
+<td>Ürünün satış fiyatı.</td>
+</tr>
+<tr>
+<td><code>product.is_active</code></td>
+<td>Bool</td>
+<td>Ürünün satışta olup olmadığı.</td>
+</tr>
+</tbody>
+</table>
+<p>Her istekte tek bir ürün gönderilir. Stok firması, aynı <code>code</code> ile gelen ürünü güncelleme (upsert) olarak işlemelidir.</p>
+<p><strong>Not</strong>: KDV bilgisi ürün bazında tutulmadığı için gönderilmez. Ürün opsiyonları (ekstra malzeme vb.) ayrı ürün olarak gönderilmez.</p>
+<h3 id="sats-bildirimi-send-order">Satış Bildirimi (Send Order)</h3>
+<p><strong>Endpoint</strong>: <code>/send-order</code><br />
+<strong>Method</strong>: <code>POST</code><br />
+<strong>Request Body</strong>:</p>
+<pre><code class="language-json">{
+  &quot;sale_id&quot;: &quot;TABLE-918273&quot;,
+  &quot;sale_date&quot;: &quot;2026-11-25T13:42:10.512000+03:00&quot;,
+  &quot;channel&quot;: &quot;masa&quot;,
+  &quot;status&quot;: &quot;completed&quot;,
+  &quot;lines&quot;: [
+    {
+      &quot;product_code&quot;: &quot;b6f1e0c2-7a4d-4c1e-9f3a-2d5e8c7b1a90&quot;,
+      &quot;product_name&quot;: &quot;Adana Dürüm&quot;,
+      &quot;quantity&quot;: 2,
+      &quot;unit_price&quot;: 285.0,
+      &quot;total&quot;: 570.0
+    },
+    {
+      &quot;product_code&quot;: &quot;0c9d8e7f-1a2b-4c3d-8e9f-a1b2c3d4e5f6&quot;,
+      &quot;product_name&quot;: &quot;Ayran&quot;,
+      &quot;quantity&quot;: 2,
+      &quot;unit_price&quot;: 45.0,
+      &quot;total&quot;: 90.0
+    }
+  ],
+  &quot;payments&quot;: [
+    { &quot;type&quot;: &quot;cash&quot;, &quot;name&quot;: &quot;Nakit&quot;, &quot;amount&quot;: 300.0 },
+    { &quot;type&quot;: &quot;card&quot;, &quot;name&quot;: &quot;Kredi Kartı&quot;, &quot;amount&quot;: 360.0 }
+  ],
+  &quot;total&quot;: 660.0
+}
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Alan</th>
+<th>Tip</th>
+<th>Açıklama</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>sale_id</code></td>
+<td>String</td>
+<td>Satışın benzersiz kodu. Önek satış tipini belirtir: <code>PLAT-</code> (paket servis), <code>TABLE-</code> (masa), <code>SELF-</code> (self servis).</td>
+</tr>
+<tr>
+<td><code>sale_date</code></td>
+<td>DateTime</td>
+<td>Satışın oluşturulma zamanı (ISO-8601, Türkiye saati).</td>
+</tr>
+<tr>
+<td><code>channel</code></td>
+<td>String</td>
+<td>Satış kanalı (Bkz: Satış Kanalları).</td>
+</tr>
+<tr>
+<td><code>status</code></td>
+<td>String</td>
+<td>Her zaman <code>completed</code>.</td>
+</tr>
+<tr>
+<td><code>lines[].product_code</code></td>
+<td>String</td>
+<td>Ürün kodu (<code>product.code</code>).</td>
+</tr>
+<tr>
+<td><code>lines[].product_name</code></td>
+<td>String</td>
+<td>Ürün adı.</td>
+</tr>
+<tr>
+<td><code>lines[].quantity</code></td>
+<td>Number</td>
+<td>Satılan miktar. Ürün birimi cinsindendir (Bkz: Miktar Hesabı).</td>
+</tr>
+<tr>
+<td><code>lines[].unit_price</code></td>
+<td>Float</td>
+<td>Birim fiyat (opsiyonlar dahil).</td>
+</tr>
+<tr>
+<td><code>lines[].total</code></td>
+<td>Float</td>
+<td>Satır toplamı.</td>
+</tr>
+<tr>
+<td><code>payments[].type</code></td>
+<td>String</td>
+<td>Ödeme tipi kodu (Bkz: Ödeme Tipleri).</td>
+</tr>
+<tr>
+<td><code>payments[].name</code></td>
+<td>String</td>
+<td>Ödeme tipinin görünen adı.</td>
+</tr>
+<tr>
+<td><code>payments[].amount</code></td>
+<td>Float</td>
+<td>Bu ödeme tipiyle alınan tutar.</td>
+</tr>
+<tr>
+<td><code>total</code></td>
+<td>Float</td>
+<td>Satışın toplam tutarı.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Satış Kanalları (<code>channel</code>)</strong>:</p>
+<ul>
+<li><code>masa</code>: Masa siparişi.</li>
+<li><code>self_servis</code>: Self servis (kiosk / QR) siparişi.</li>
+<li>Paket servis siparişlerinde siparişin geldiği platformun adı küçük harfle gönderilir. Örn: <code>yemeksepeti</code>, <code>getir</code>, <code>trendyol</code>, <code>migros</code>, <code>gofody</code>, <code>sepetapp</code>, <code>callerid</code>, <code>whatsapp</code>. Platform bilgisi yoksa <code>telefon</code> gönderilir.</li>
+</ul>
+<p><strong>Ödeme Tipleri (<code>payments[].type</code>)</strong>:</p>
+<ul>
+<li>Şubede alınan ödemelerde ödeme tipi kodu gönderilir. Örn: <code>cash</code>, <code>card</code>, <code>multinet</code>, <code>sodexo</code>, <code>ticket</code>, <code>metropol</code>, <code>setcard</code>, <code>tokenflex</code>, <code>pos</code> vb.</li>
+<li>Platform üzerinden online ödenmiş paket siparişlerinde <code>type</code> olarak platform adı gönderilir (Örn: <code>yemeksepeti</code>).</li>
+<li>Cari hesaba (veresiye) yazılan tutarlar <code>debt</code> olarak gönderilir.</li>
+<li>Tipi belirlenemeyen ödemeler <code>other</code> olarak gönderilir.</li>
+<li>Masa siparişlerinde aynı tipteki ödemeler toplanarak tek satır halinde gönderilir. Paket servis siparişlerinde her zaman tek ödeme satırı bulunur.</li>
+</ul>
+<p><strong>Miktar Hesabı</strong>:</p>
+<ul>
+<li>Adet bazlı satışlarda <code>quantity</code> satılan adettir.</li>
+<li>Gramaj ile satılan ürünlerde (Örn: 250 gr satış, ürün birimi <code>kg</code>) miktar ürün birimine çevrilerek gönderilir (Örn: <code>0.25</code>). Bu durumda <code>quantity</code> en fazla 3 ondalık haneli olabilir.</li>
+</ul>
+<h4 id="satslarn-gonderilme-zaman"><strong>Satışların Gönderilme Zamanı</strong></h4>
+<table>
+<thead>
+<tr>
+<th>Satış Tipi</th>
+<th>Gönderim Anı</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Masa / Self servis (<code>TABLE-</code>, <code>SELF-</code>)</td>
+<td>Siparişin ödemesi tamamen alındığında.</td>
+</tr>
+<tr>
+<td>Paket servis (<code>PLAT-</code>)</td>
+<td>Sipariş teslim edildiğinde. Stok firmasının talebiyle bunun yerine sipariş onaylandığında gönderilecek şekilde ayarlanabilir.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Not</strong>: Satış iptalleri ve iadeler bildirilmez. Her satış yalnızca bir kez, <code>completed</code> durumuyla gönderilir.</p>
+<h3 id="yant-kurallar">Yanıt Kuralları</h3>
+<p>Stok firmasının servisleri, isteği başarıyla işlediğinde <code>2xx</code> durum kodu dönmelidir. Yanıt gövdesi opsiyoneldir.</p>
+<table>
+<thead>
+<tr>
+<th>Durum Kodu</th>
+<th>Durum İsmi</th>
+<th>Açıklama</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>200 / 201</td>
+<td>OK</td>
+<td>Kayıt başarıyla alındı.</td>
+</tr>
+<tr>
+<td>400</td>
+<td>Bad Request</td>
+<td>İstek gövdesi geçersiz veya eşleştirilemeyen ürün var.</td>
+</tr>
+<tr>
+<td>401</td>
+<td>Unauthorized</td>
+<td>API anahtarı geçersiz.</td>
+</tr>
+</tbody>
+</table>
+<p>Hata durumunda yanıt gövdesinde bir hata kodu dönülmesi önerilir. Bu kod Sepettakip tarafında loglanır ve sorun tespitinde kullanılır:</p>
+<pre><code class="language-json">{
+  &quot;error_code&quot;: &quot;product_not_found&quot;,
+  &quot;message&quot;: &quot;Ürün eşleştirmesi bulunamadı.&quot;
+}
+</code></pre>
+<p><strong>Uyarı</strong>: Satış bildirimleri <strong>tekrar denenmez</strong>. Hata dönen veya zaman aşımına uğrayan satışlar otomatik olarak yeniden iletilmez; bu satışlar için Sepettakip ekibi ile iletişime geçiniz. Bu nedenle stok firması, istekleri hızlı yanıtlamalı (5 saniyeden kısa sürede) ve aynı <code>sale_id</code> ile gelen tekrar bildirimleri <strong>tekilleştirmelidir</strong>.</p>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="../erp/" class="btn btn-neutral float-left" title="ERP Entegrasyonu"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="../contact/" class="btn btn-neutral float-right" title="İletişim ve Destek">Next <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+    
+      <span><a href="../erp/" style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+      <span><a href="../contact/" style="color: #fcfcfc">Next &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "..";</script>
+    <script src="../js/theme_extra.js"></script>
+    <script src="../js/theme.js"></script>
+      <script src="../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

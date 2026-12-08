@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <link rel="shortcut icon" href="../img/favicon.ico" />
+    <title>ERP Entegrasyonu - Sepettakip ERP ve Stok Entegrasyonu</title>
+    <link rel="stylesheet" href="../css/theme.css" />
+    <link rel="stylesheet" href="../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "ERP Entegrasyonu";
+        var mkdocs_page_input_path = "erp.md";
+        var mkdocs_page_url = null;
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/python.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/go.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/javascript.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/json.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/curl.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href=".." class="icon icon-home"> Sepettakip ERP ve Stok Entegrasyonu
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="..">Giriş</a>
+                </li>
+              </ul>
+              <ul class="current">
+                <li class="toctree-l1 current"><a class="reference internal current" href="#">ERP Entegrasyonu</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#genel-entegrasyon-yaps">Genel Entegrasyon Yapısı</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#1-erp-firmas-tarafndan-hazrlanacak-servisler-inbound">1. ERP Firması Tarafından Hazırlanacak Servisler (Inbound)</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#2-sepettakip-tarafna-yaplacak-bildirimler-outbound-webhook">2. Sepettakip Tarafına Yapılacak Bildirimler (Outbound / Webhook)</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#guvenlik-ve-yetkilendirme-headers">Güvenlik ve Yetkilendirme (Headers)</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#entegrasyon-sureci">Entegrasyon Süreci</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#ortak-alanlar">Ortak Alanlar</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#urun-kart-chainproduct">Ürün Kartı (chain.product)</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#zincir-siparisi-chainorder">Zincir Siparişi (chain.order)</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#yant-ve-tekrar-deneme-kurallar">Yanıt ve Tekrar Deneme Kuralları</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#siparis-durum-guncellemesi-status-webhook">Sipariş Durum Güncellemesi (Status Webhook)</a>
+        <ul>
+    <li class="toctree-l4"><a class="reference internal" href="#webhook-response">Webhook Response</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#request-example">Request Example</a>
+    </li>
+        </ul>
+    </li>
+        </ul>
+    </li>
+    </ul>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../remote_stock/">Stok Entegrasyonu</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../contact/">İletişim ve Destek</a>
+                </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="..">Sepettakip ERP ve Stok Entegrasyonu</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href=".." class="icon icon-home" aria-label="Docs"></a></li>
+      <li class="breadcrumb-item active">ERP Entegrasyonu</li>
+    <li class="wy-breadcrumbs-aside">
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="erp-entegrasyonu">ERP Entegrasyonu</h1>
+<p>Sepettakip, zincir işletmelerin merkez depo / merkez mutfak süreçlerini ERP yazılımlarıyla senkronize etmek için bir entegrasyon altyapısı sunar. Bu doküman, ERP firmalarının Sepettakip ekosistemine dahil olabilmesi için gerekli teknik standartları, API uç noktalarını (endpoints) ve veri akış senaryolarını detaylandırır.</p>
+<h2 id="genel-entegrasyon-yaps">Genel Entegrasyon Yapısı</h2>
+<p>Sepettakip ile ERP Firması arasındaki entegrasyon RESTful API mimarisine dayanır ve veri alışverişi JSON formatında gerçekleşir. İletişim güvenliği için tüm isteklerin HTTPS protokolü üzerinden yapılması zorunludur.</p>
+<p>Veri akışı iki yönlüdür:</p>
+<h3 id="1-erp-firmas-tarafndan-hazrlanacak-servisler-inbound">1. ERP Firması Tarafından Hazırlanacak Servisler (Inbound)</h3>
+<p>Sepettakip sunucularının, olayları bildirmek için istek (request) göndereceği servistir. Tüm olaylar tek bir uç noktaya gönderilir ve <code>event</code> alanı ile ayrıştırılır:</p>
+<ul>
+<li><strong>Ürün Kartı (<code>chain.product</code>)</strong>: Zincirin ürün kataloğunda bir ürün oluşturulduğunda, güncellendiğinde veya silindiğinde (pasife alındığında) gönderilir.</li>
+<li><strong>Zincir Siparişi (<code>chain.order</code>)</strong>: Bir şube, merkeze sipariş verdiğinde gönderilir.</li>
+</ul>
+<h3 id="2-sepettakip-tarafna-yaplacak-bildirimler-outbound-webhook">2. Sepettakip Tarafına Yapılacak Bildirimler (Outbound / Webhook)</h3>
+<p>ERP sisteminde gerçekleşen durum değişikliklerinin Sepettakip&rsquo;e bildirilmesidir:</p>
+<ul>
+<li><strong>Sipariş Durum Güncellemesi (<code>chain.order_status</code>)</strong>: Zincir siparişi hazırlandığında veya sevk edildiğinde bu bilginin Sepettakip&rsquo;e iletilmesini sağlayan servistir. Sevkiyat bildirimi ile birlikte gönderilen miktarlar şubenin stoğuna işlenir.</li>
+</ul>
+<h2 id="guvenlik-ve-yetkilendirme-headers">Güvenlik ve Yetkilendirme (Headers)</h2>
+<p>Yön: <strong>Sepettakip -&gt; ERP Firması İstekleri</strong></p>
+<p>Sepettakip tarafından ERP firmasına gönderilen bütün HTTP isteklerinde aşağıdaki header bilgileri yer alır:</p>
+<pre><code class="language-json">{
+  &quot;Content-Type&quot;: &quot;application/json&quot;,
+  &quot;Accept&quot;: &quot;application/json&quot;,
+  &quot;X-Api-Key&quot;: &quot;&lt;ERP_API_KEY&gt;&quot;
+}
+</code></pre>
+<p><code>ERP_API_KEY</code> değeri ERP firması tarafından üretilip Sepettakip ekibine iletilir. İki farklı kullanım desteklenir:</p>
+<ul>
+<li><strong>Zincir geneli anahtar</strong>: Tüm istekler tek bir anahtar ile gönderilir.</li>
+<li><strong>Şube bazlı anahtar</strong>: Zincir siparişleri, siparişi veren şubeye ait anahtar ile gönderilir; ürün kartları zincir geneli anahtar ile gönderilir. Bu modelde ERP firması, şubeyi anahtar üzerinden tespit edebilir. Anahtarı tanımlanmamış şubelerin siparişleri ERP firmasına iletilmez.</li>
+</ul>
+<p><strong>Not</strong>: Header adı (<code>X-Api-Key</code>) ERP firmasının ihtiyacına göre değiştirilebilir.</p>
+<p>Yön: <strong>ERP Firması -&gt; Sepettakip İstekleri (Webhook)</strong></p>
+<p>ERP firması tarafından Sepettakip&rsquo;e gönderilen bütün bildirimlerde aşağıdaki header bilgileri yer almalıdır:</p>
+<pre><code class="language-json">{
+  &quot;ERP-Provider&quot;: &quot;&lt;ERP_PROVIDER_CODE&gt;&quot;,
+  &quot;Api-Key&quot;: &quot;&lt;SEPETTAKIP_API_KEY&gt;&quot;
+}
+</code></pre>
+<p><strong>Not</strong>: Test ve Production ortamlarında kullanılacak <code>ERP_PROVIDER_CODE</code> ve <code>SEPETTAKIP_API_KEY</code> bilgileri e-posta aracılığı ile temin edilecektir.</p>
+<h2 id="entegrasyon-sureci">Entegrasyon Süreci</h2>
+<p>Entegrasyonun sağlıklı yürütülebilmesi için ERP Firması, API isteklerinin karşılanacağı Base URL bilgisini Sepettakip ekibine iletmelidir. Test ve Canlı (Production) ortamları için ayrıştırılmış URL yapıları kullanılması önerilir.</p>
+<p><strong>Örnek Base URL Yapısı</strong>:</p>
+<ul>
+<li><strong>Test Ortamı</strong>: <code>https://api-test.erpcompany.com/v1</code></li>
+<li><strong>Production Ortamı</strong>: <code>https://api.erpcompany.com/v1</code></li>
+</ul>
+<p>Varsayılan olarak tüm olaylar <code>&lt;BASE_URL&gt;/events</code> adresine gönderilir. ERP firması isterse her olay için ayrı bir endpoint (Örn: ürünler için <code>/products</code>, siparişler için <code>/orders</code>) ve farklı olay isimleri talep edebilir; bu tanımlar Sepettakip ekibi tarafından entegrasyon ayarlarına girilir.</p>
+<h3 id="ortak-alanlar">Ortak Alanlar</h3>
+<p>Sepettakip&rsquo;ten gönderilen her olayın gövdesinde aşağıdaki ortak alanlar bulunur:</p>
+<table>
+<thead>
+<tr>
+<th>Alan</th>
+<th>Tip</th>
+<th>Açıklama</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>event</code></td>
+<td>String</td>
+<td>Olay tipi (<code>chain.product</code>, <code>chain.order</code>).</td>
+</tr>
+<tr>
+<td><code>integration_id</code></td>
+<td>Integer</td>
+<td>Sepettakip tarafındaki anlaşmanın benzersiz ID&rsquo;si. Webhook isteklerinde geri gönderilmesi önerilir.</td>
+</tr>
+<tr>
+<td><code>chain_id</code></td>
+<td>Integer</td>
+<td>Zincirin Sepettakip ID&rsquo;si. (Anlaşma zincir bazlıysa gönderilir.)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="urun-kart-chainproduct">Ürün Kartı (chain.product)</h3>
+<p>Zincirin ürün kataloğunda bir ürün oluşturulduğunda, güncellendiğinde veya silindiğinde gönderilir. Entegrasyon başlatılırken zincirin mevcut tüm ürünleri de bu olay ile toplu olarak gönderilir.</p>
+<p><strong>Endpoint</strong>: <code>/events</code><br />
+<strong>Method</strong>: <code>POST</code><br />
+<strong>Request Body</strong>:</p>
+<pre><code class="language-json">{
+  &quot;event&quot;: &quot;chain.product&quot;,
+  &quot;integration_id&quot;: 12,
+  &quot;chain_id&quot;: 63065,
+  &quot;product&quot;: {
+    &quot;code&quot;: &quot;4821&quot;,
+    &quot;name&quot;: &quot;Dana Kıyma&quot;,
+    &quot;unit&quot;: &quot;kg&quot;,
+    &quot;category&quot;: &quot;Et Ürünleri&quot;,
+    &quot;kdv&quot;: &quot;included&quot;,
+    &quot;is_active&quot;: true
+  }
+}
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Alan</th>
+<th>Tip</th>
+<th>Açıklama</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>product.code</code></td>
+<td>String</td>
+<td>Ürünün Sepettakip tarafındaki benzersiz kodu. Sipariş satırlarında <code>product_code</code> olarak kullanılır.</td>
+</tr>
+<tr>
+<td><code>product.name</code></td>
+<td>String</td>
+<td>Ürün adı.</td>
+</tr>
+<tr>
+<td><code>product.unit</code></td>
+<td>String</td>
+<td>Ürün birimi (Bkz: Birimler).</td>
+</tr>
+<tr>
+<td><code>product.category</code></td>
+<td>String</td>
+<td>Ürünün bağlı olduğu kategori adı.</td>
+</tr>
+<tr>
+<td><code>product.kdv</code></td>
+<td>String</td>
+<td>KDV gösterim tipi: <code>included</code> (KDV Dahil), <code>excluding</code> (KDV Hariç), <code>not_show</code> (Gösterme). <code>null</code> olabilir.</td>
+</tr>
+<tr>
+<td><code>product.is_active</code></td>
+<td>Bool</td>
+<td><code>false</code> ise ürün pasife alınmış veya silinmiştir.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Birimler</strong>: <code>adet</code>, <code>koli</code>, <code>ml</code>, <code>lt</code>, <code>gr</code>, <code>kg</code>, <code>ton</code></p>
+<p><strong>Not</strong>: Ürün silindiğinde ayrı bir silme olayı gönderilmez; ürün <code>is_active: false</code> ile tekrar gönderilir. ERP firması aynı <code>code</code> ile gelen ürünü güncelleme (upsert) olarak işlemelidir.</p>
+<h3 id="zincir-siparisi-chainorder">Zincir Siparişi (chain.order)</h3>
+<p>Bir şube, merkez depoya / merkez mutfağa sipariş verdiğinde gönderilir.</p>
+<p><strong>Endpoint</strong>: <code>/events</code><br />
+<strong>Method</strong>: <code>POST</code><br />
+<strong>Request Body</strong>:</p>
+<pre><code class="language-json">{
+  &quot;event&quot;: &quot;chain.order&quot;,
+  &quot;integration_id&quot;: 12,
+  &quot;chain_id&quot;: 63065,
+  &quot;order_number&quot;: &quot;3f1c2a9e-8b7d-4e21-9a5f-1d2c3b4a5e6f&quot;,
+  &quot;created_at&quot;: &quot;2026-11-20T09:15:42.120000+03:00&quot;,
+  &quot;branch&quot;: {
+    &quot;code&quot;: &quot;59372&quot;,
+    &quot;name&quot;: &quot;Örnek Şube Kadıköy&quot;
+  },
+  &quot;lines&quot;: [
+    {
+      &quot;product_code&quot;: &quot;4821&quot;,
+      &quot;product_name&quot;: &quot;Dana Kıyma&quot;,
+      &quot;quantity&quot;: &quot;12.50&quot;,
+      &quot;unit&quot;: &quot;kg&quot;
+    },
+    {
+      &quot;product_code&quot;: &quot;4830&quot;,
+      &quot;product_name&quot;: &quot;Lavaş&quot;,
+      &quot;quantity&quot;: &quot;4.00&quot;,
+      &quot;unit&quot;: &quot;koli&quot;
+    }
+  ]
+}
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Alan</th>
+<th>Tip</th>
+<th>Açıklama</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>order_number</code></td>
+<td>String</td>
+<td>Siparişin benzersiz numarası (UUID). Durum bildirimlerinde bu değer kullanılır.</td>
+</tr>
+<tr>
+<td><code>created_at</code></td>
+<td>DateTime</td>
+<td>Siparişin oluşturulma zamanı (ISO-8601).</td>
+</tr>
+<tr>
+<td><code>branch.code</code></td>
+<td>String</td>
+<td>Siparişi veren şubenin Sepettakip ID&rsquo;si.</td>
+</tr>
+<tr>
+<td><code>branch.name</code></td>
+<td>String</td>
+<td>Şube adı.</td>
+</tr>
+<tr>
+<td><code>lines[].product_code</code></td>
+<td>String</td>
+<td>Ürün kodu (<code>chain.product</code> olayındaki <code>product.code</code>).</td>
+</tr>
+<tr>
+<td><code>lines[].product_name</code></td>
+<td>String</td>
+<td>Ürün adı.</td>
+</tr>
+<tr>
+<td><code>lines[].quantity</code></td>
+<td>String</td>
+<td>Talep edilen miktar (ondalıklı sayı, metin olarak; 2 hane).</td>
+</tr>
+<tr>
+<td><code>lines[].unit</code></td>
+<td>String</td>
+<td>Birim (Bkz: Birimler).</td>
+</tr>
+</tbody>
+</table>
+<h3 id="yant-ve-tekrar-deneme-kurallar">Yanıt ve Tekrar Deneme Kuralları</h3>
+<p>ERP firmasının servisleri, isteği başarıyla işlediğinde <code>2xx</code> durum kodu dönmelidir. Yanıt gövdesi opsiyoneldir; Sepettakip yalnızca HTTP durum koduna göre karar verir.</p>
+<table>
+<thead>
+<tr>
+<th>Durum Kodu</th>
+<th>Sepettakip Davranışı</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2xx</td>
+<td>Başarılı kabul edilir.</td>
+</tr>
+<tr>
+<td>4xx</td>
+<td>Kalıcı hata kabul edilir, istek <strong>tekrar gönderilmez</strong>. (429 hariç)</td>
+</tr>
+<tr>
+<td>429</td>
+<td>Tekrar denenir.</td>
+</tr>
+<tr>
+<td>5xx</td>
+<td>Tekrar denenir.</td>
+</tr>
+<tr>
+<td>Zaman aşımı / bağlantı hatası</td>
+<td>Tekrar denenir.</td>
+</tr>
+</tbody>
+</table>
+<p>Tekrar denemeler artan aralıklarla (2, 4, 8, 16 &hellip; dakika) en fazla 8 kez yapılır. Varsayılan istek zaman aşımı <strong>10 saniyedir</strong>.</p>
+<p><strong>Uyarı</strong>: Tekrar denemeler nedeniyle aynı olay birden fazla kez iletilebilir. ERP firması, ürünleri <code>product.code</code>, siparişleri <code>order_number</code> üzerinden <strong>tekilleştirmeli</strong> (idempotent işlemeli) ve tekrar gelen bir kayıt için hata dönmek yerine <code>2xx</code> dönmelidir.</p>
+<h3 id="siparis-durum-guncellemesi-status-webhook">Sipariş Durum Güncellemesi (Status Webhook)</h3>
+<p>ERP firması, zincir siparişini hazırladığında ve sevk ettiğinde aşağıdaki webhook servisini çağırarak Sepettakip&rsquo;e bildirmekle yükümlüdür.</p>
+<p><strong>API Base URL</strong>:</p>
+<ul>
+<li>Test: <code>https://test-api.sepettakip.com</code></li>
+<li>Prod: <code>https://api.sepettakip.com</code></li>
+</ul>
+<p><strong>Endpoint</strong>: <code>/erp/webhook</code><br />
+<strong>Method</strong>: <code>POST</code><br />
+<strong>Headers</strong>:</p>
+<pre><code class="language-json">{
+  &quot;Content-Type&quot;: &quot;application/json&quot;,
+  &quot;ERP-Provider&quot;: &quot;&lt;ERP_PROVIDER_CODE&gt;&quot;,
+  &quot;Api-Key&quot;: &quot;&lt;SEPETTAKIP_API_KEY&gt;&quot;
+}
+</code></pre>
+<p><strong>Request Body</strong>:</p>
+<pre><code class="language-json">{
+  &quot;event&quot;: &quot;chain.order_status&quot;,
+  &quot;integration_id&quot;: 12,
+  &quot;order_number&quot;: &quot;3f1c2a9e-8b7d-4e21-9a5f-1d2c3b4a5e6f&quot;,
+  &quot;status&quot;: &quot;shipped&quot;,
+  &quot;lines&quot;: [
+    {
+      &quot;product_code&quot;: &quot;4821&quot;,
+      &quot;shipped_quantity&quot;: 12.5
+    },
+    {
+      &quot;product_code&quot;: &quot;4830&quot;,
+      &quot;shipped_quantity&quot;: 3
+    }
+  ]
+}
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Alan</th>
+<th>Tip</th>
+<th>Zorunlu</th>
+<th>Açıklama</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>event</code></td>
+<td>String</td>
+<td>Evet</td>
+<td>Sabit değer: <code>chain.order_status</code>.</td>
+</tr>
+<tr>
+<td><code>integration_id</code></td>
+<td>Integer</td>
+<td>Evet*</td>
+<td>Sepettakip&rsquo;in gönderdiği olaylardaki <code>integration_id</code> değeri.</td>
+</tr>
+<tr>
+<td><code>order_number</code></td>
+<td>String</td>
+<td>Evet</td>
+<td>Siparişin numarası (UUID).</td>
+</tr>
+<tr>
+<td><code>status</code></td>
+<td>Enum</td>
+<td>Evet</td>
+<td><code>prepared</code> · <code>shipped</code></td>
+</tr>
+<tr>
+<td><code>lines</code></td>
+<td>Array</td>
+<td><code>shipped</code> için önerilir</td>
+<td>Sevk edilen ürün satırları.</td>
+</tr>
+<tr>
+<td><code>lines[].product_code</code></td>
+<td>String</td>
+<td>Evet</td>
+<td>Ürün kodu.</td>
+</tr>
+<tr>
+<td><code>lines[].shipped_quantity</code></td>
+<td>Number</td>
+<td>Evet</td>
+<td>Sevk edilen miktar. <code>0</code> veya pozitif olmalıdır.</td>
+</tr>
+</tbody>
+</table>
+<p>* <code>integration_id</code> yerine <code>chain_id</code> de gönderilebilir. Anlaşma bu alanlardan biri ile bulunur; ikisi de yoksa istek reddedilir.</p>
+<table>
+<thead>
+<tr>
+<th>Durum</th>
+<th>Açıklama</th>
+<th>Not</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>prepared</code></td>
+<td>Sipariş Hazırlandı</td>
+<td>Sipariş, Sepettakip&rsquo;te &ldquo;Onaylandı&rdquo; durumuna geçer. <code>lines</code> gönderilmesine gerek yoktur. Sipariş zaten onaylanmışsa değişiklik yapılmaz.</td>
+</tr>
+<tr>
+<td><code>shipped</code></td>
+<td>Sipariş Sevk Edildi</td>
+<td>Sipariş, Sepettakip&rsquo;te &ldquo;Tamamlandı&rdquo; durumuna geçer ve sevk edilen miktarlar şubenin stoğuna işlenir.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Sevk Edilen Miktarlar (<code>shipped</code>)</strong>:</p>
+<ul>
+<li><code>lines</code> içinde gönderilen her ürünün miktarı, sipariş satırının <strong>nihai miktarı</strong> olarak kabul edilir.</li>
+<li><code>shipped_quantity</code> talep edilen miktardan farklıysa sipariş satırı gönderilen miktara göre güncellenir.</li>
+<li><code>shipped_quantity: 0</code> gönderilen ürün siparişten çıkarılır (sevk edilemedi).</li>
+<li><code>lines</code> içinde yer almayan ürünler, talep edilen miktar ile sevk edilmiş kabul edilir.</li>
+<li>Siparişte bulunmayan bir <code>product_code</code> gönderilirse istek reddedilir ve hiçbir değişiklik uygulanmaz.</li>
+</ul>
+<h4 id="webhook-response"><strong>Webhook Response</strong></h4>
+<p>Başarılı isteklerde yanıt gövdesi boştur. Hatalı isteklerde yanıt gövdesinde hata mesajı döner:</p>
+<pre><code class="language-json">{
+    &quot;message&quot;: &quot;Sipariş bulunamadı.&quot;
+}
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Kod</th>
+<th>Açıklama</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>204</td>
+<td>Güncelleme başarılı. Sipariş zaten tamamlanmışsa da 204 döner (tekrar gönderim güvenlidir).</td>
+</tr>
+<tr>
+<td>400</td>
+<td>Geçersiz istek. Hata mesajı yanıt gövdesinde yer alır (Bkz: Hata Mesajları).</td>
+</tr>
+<tr>
+<td>403</td>
+<td><code>ERP-Provider</code> veya <code>Api-Key</code> hatalı / eksik.</td>
+</tr>
+<tr>
+<td>500</td>
+<td>Beklenmeyen sunucu hatası. Destek ile iletişime geçin.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Hata Mesajları (400)</strong>:</p>
+<table>
+<thead>
+<tr>
+<th>Mesaj</th>
+<th>Açıklama</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Entegrasyon bulunamadı.</code></td>
+<td><code>integration_id</code> / <code>chain_id</code> eksik, hatalı veya anlaşma pasif.</td>
+</tr>
+<tr>
+<td><code>Bilinmeyen event: ...</code></td>
+<td><code>event</code> alanı tanınmadı.</td>
+</tr>
+<tr>
+<td><code>Geçersiz order_number.</code></td>
+<td><code>order_number</code> geçerli bir UUID değil.</td>
+</tr>
+<tr>
+<td><code>Geçersiz durum.</code></td>
+<td><code>status</code> değeri <code>prepared</code> veya <code>shipped</code> değil.</td>
+</tr>
+<tr>
+<td><code>Geçersiz satır bilgisi.</code></td>
+<td><code>lines</code> içinde eksik alan veya negatif / sayısal olmayan miktar var.</td>
+</tr>
+<tr>
+<td><code>Sipariş bulunamadı.</code></td>
+<td>Sipariş bu zincire ait değil veya mevcut değil.</td>
+</tr>
+<tr>
+<td><code>Sipariş iptal edilmiş.</code></td>
+<td>Sipariş Sepettakip tarafında iptal edilmiş; güncellenemez.</td>
+</tr>
+<tr>
+<td><code>Siparişte olmayan ürün kodları: ...</code></td>
+<td><code>lines</code> içinde siparişte bulunmayan ürün kodu var.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Uyarı</strong>: 400 hataları kalıcıdır; aynı istek tekrar gönderildiğinde aynı sonuç alınır. Yalnızca 5xx ve bağlantı hatalarında tekrar deneme yapılmalıdır.</p>
+<h4 id="request-example"><strong>Request Example</strong></h4>
+<pre><code class="language-bash">curl -sS --fail \
+  -X POST 'https://test-api.sepettakip.com/erp/webhook' \
+  -H 'Accept: application/json' \
+  -H 'Content-Type: application/json' \
+  -H 'ERP-Provider: &lt;ERP_PROVIDER_CODE&gt;' \
+  -H 'Api-Key: &lt;SEPETTAKIP_API_KEY&gt;' \
+  --data-raw '{
+    &quot;event&quot;: &quot;chain.order_status&quot;,
+    &quot;integration_id&quot;: 12,
+    &quot;order_number&quot;: &quot;3f1c2a9e-8b7d-4e21-9a5f-1d2c3b4a5e6f&quot;,
+    &quot;status&quot;: &quot;prepared&quot;
+  }'
+</code></pre>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href=".." class="btn btn-neutral float-left" title="Giriş"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="../remote_stock/" class="btn btn-neutral float-right" title="Stok Entegrasyonu">Next <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+    
+      <span><a href=".." style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+      <span><a href="../remote_stock/" style="color: #fcfcfc">Next &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "..";</script>
+    <script src="../js/theme_extra.js"></script>
+    <script src="../js/theme.js"></script>
+      <script src="../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

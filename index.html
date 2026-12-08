@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="description" content="None" />
+      <link rel="shortcut icon" href="img/favicon.ico" />
+    <title>Sepettakip ERP ve Stok Entegrasyonu</title>
+    <link rel="stylesheet" href="css/theme.css" />
+    <link rel="stylesheet" href="css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Giri\u015f";
+        var mkdocs_page_input_path = "index.md";
+        var mkdocs_page_url = null;
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/python.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/go.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/javascript.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/json.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/curl.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href="." class="icon icon-home"> Sepettakip ERP ve Stok Entegrasyonu
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="./search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+                <li class="toctree-l1 current"><a class="reference internal current" href="#">Giriş</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#terimler-sozlugu">Terimler Sözlüğü</a>
+    </li>
+    </ul>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="erp/">ERP Entegrasyonu</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="remote_stock/">Stok Entegrasyonu</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="contact/">İletişim ve Destek</a>
+                </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href=".">Sepettakip ERP ve Stok Entegrasyonu</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href="." class="icon icon-home" aria-label="Docs"></a></li>
+      <li class="breadcrumb-item active">Giriş</li>
+    <li class="wy-breadcrumbs-aside">
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="erp-ve-stok-entegrasyonu">ERP ve Stok Entegrasyonu</h1>
+<p>Bu doküman, Sepettakip ile ERP ve stok yönetimi yazılımları arasında gerçekleştirilecek entegrasyonların teknik altyapısını açıklamaktadır. Sepettakip bu alanda iki ayrı entegrasyon modeli sunar:</p>
+<ul>
+<li><strong>ERP Entegrasyonu</strong>: Zincir (çok şubeli) işletmelerin merkez depo / merkez mutfak süreçleri içindir. Zincirin ürün kartları ve şubelerin merkeze verdiği siparişler ERP firmasına iletilir; ERP firması siparişin hazırlanma ve sevkiyat durumunu Sepettakip&rsquo;e geri bildirir. Veri akışı <strong>iki yönlüdür</strong>.</li>
+<li><strong>Stok Entegrasyonu (Remote Stock)</strong>: Tekil bir şubenin (restoranın) gerçekleştirdiği satışların, stok/maliyet yazılımına anlık olarak aktarılmasıdır. Şubenin ürün kartları ve tamamlanan her satış stok firmasına iletilir. Veri akışı <strong>tek yönlüdür</strong> (Sepettakip → Stok Firması).</li>
+</ul>
+<p>Hangi modelin kullanılacağı, entegrasyonun kapsamına göre Sepettakip ekibi ile birlikte belirlenir. Bir firma her iki entegrasyonu da ayrı ayrı sağlayabilir.</p>
+<h2 id="terimler-sozlugu">Terimler Sözlüğü</h2>
+<p>Dokümanda yer alan bazı terimler aşağıda açıklanmıştır.</p>
+<ul>
+<li><strong>Entegrasyon</strong>: Sepettakip ile ERP / Stok Firması arasındaki veri alışverişini sağlayan teknik bağlantıyı ve bu bağlantının yasal/teknik çerçevesini ifade eder.</li>
+<li><strong>Zincir</strong>: Sepettakip üzerinde tek bir merkez altında toplanan, birden fazla şubeye sahip işletmeyi ifade eder.</li>
+<li><strong>Şube</strong>: Sepettakip üzerindeki tekil restoranı ifade eder. Her şubenin Sepettakip tarafında benzersiz bir ID numarası bulunur.</li>
+<li><strong>Anlaşma</strong>: ERP / Stok firması ile bir zincir veya şube arasındaki ticari ilişkiyi ve bu ilişkinin Sepettakip üzerindeki dijital tanımlamasını ifade eder. ERP entegrasyonunda her anlaşmanın benzersiz bir <code>integration_id</code> değeri vardır.</li>
+<li><strong>Erişim Belirteci</strong>: Sepettakip&rsquo;in firmaya istek gönderebilmesi için gereken API Anahtarı (API Key) bilgisidir. Zincir geneli için tek bir anahtar veya şube bazlı ayrı anahtarlar kullanılabilir.</li>
+<li><strong>Zincir Siparişi</strong>: Bir şubenin, zincirin merkez deposuna / merkez mutfağına verdiği mal talebini ifade eder. Müşteri siparişi değildir.</li>
+<li><strong>Satış</strong>: Şubede tamamlanan bir müşteri siparişini (paket servis, masa veya self servis) ifade eder.</li>
+<li><strong>Olay (Event)</strong>: Sepettakip&rsquo;te gerçekleşen ve karşı tarafa bildirilen değişikliği (ürün güncellendi, sipariş oluşturuldu vb.) ifade eder.</li>
+</ul>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="erp/" class="btn btn-neutral float-right" title="ERP Entegrasyonu">Next <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+    
+    
+      <span><a href="erp/" style="color: #fcfcfc">Next &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = ".";</script>
+    <script src="js/theme_extra.js"></script>
+    <script src="js/theme.js"></script>
+      <script src="search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>
+
+<!--
+MkDocs version : 1.6.1
+Build Date UTC : 2026-12-08 09:23:12.994141+00:00
+-->
