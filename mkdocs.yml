@@ -1,0 +1,22 @@
+site_name: Sepettakip ERP ve Stok Entegrasyonu
+use_directory_urls: true
+nav:
+  - 'Giriş': 'index.md'
+  - 'ERP Entegrasyonu': 'erp.md'
+  - 'Stok Entegrasyonu': 'remote_stock.md'
+  - 'İletişim ve Destek': 'contact.md'
+theme:
+    name: readthedocs
+    highlightjs: true
+    hljs_languages:
+      - python
+      - go
+      - javascript
+      - json
+      - curl
+    navigation_depth: 5
+    nav_style: dark
+
+markdown_extensions:
+    - smarty
+    - sane_lists
